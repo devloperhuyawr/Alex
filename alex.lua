@@ -382,16 +382,15 @@ local function processCommand(sender, message)
 
     if cmd == "!spam" and #args >= 2 then
         local targetName = args[2]
-        local count = math.clamp(tonumber(args[3]) or 15, 1, 25)
-        local atSymbols = string.rep("@", 40)
+        local delaySec = math.clamp(tonumber(args[3]) or 1.5, 0.1, 10)
+        local count = math.clamp(tonumber(args[4]) or 10, 1, 30)
 
-        sendChatMessage("Starting spam engine on: " .. targetName)
-        for _ = 1, count do
+        for i = 1, count do
             local randomAnimal = ANIMALS[math.random(1, #ANIMALS)]
-            sendChatMessage(atSymbols .. targetName .. " TMX ME " .. randomAnimal)
-            task.wait(0.8)
+            local suffix = (i % 2 == 0) and "." or ""
+            sendChatMessage(targetName .. " TMX ME " .. randomAnimal .. suffix)
+            task.wait(delaySec)
         end
-        sendChatMessage("Spam engine finished.")
 
     elseif cmd == "!bang" and #args >= 2 then
         local targetName = table.concat(args, " ", 2)
